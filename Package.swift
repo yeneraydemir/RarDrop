@@ -13,11 +13,11 @@ let unrarSources = [
 ].map { "unrar/\($0).cpp" }
 
 let package = Package(
-    name: "RarDrop",
+    name: "Unpackly",
     defaultLocalization: "en",
     platforms: [.macOS(.v14)],
     products: [
-        .executable(name: "RarDrop", targets: ["RarDrop"]),
+        .executable(name: "Unpackly", targets: ["Unpackly"]),
         .library(name: "RarKit", targets: ["RarKit"]),
     ],
     targets: [
@@ -45,9 +45,9 @@ let package = Package(
             path: "Sources/RarKit"
         ),
         .executableTarget(
-            name: "RarDrop",
+            name: "Unpackly",
             dependencies: ["RarKit"],
-            path: "Sources/RarDrop"
+            path: "Sources/Unpackly"
         ),
         .testTarget(
             name: "RarKitTests",

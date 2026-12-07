@@ -28,7 +28,7 @@ public struct RarEntry: Sendable, Hashable, Identifiable {
     }
 }
 
-/// Everything RarDrop knows about an archive after reading its headers.
+/// Everything Unpackly knows about an archive after reading its headers.
 public struct RarArchiveInfo: Sendable {
     public let url: URL
     public let entries: [RarEntry]

@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 RarDrop contributors
+Copyright (c) 2026 Unpackly contributors
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -21,6 +21,6 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-This license covers RarDrop's own source code only. The bundled UnRAR library in
+This license covers Unpackly's own source code only. The bundled UnRAR library in
 Sources/CUnrar/unrar is (c) Alexander Roshal and distributed under its own
 license: see Sources/CUnrar/unrar/license.txt.

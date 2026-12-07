@@ -26,7 +26,7 @@ struct ContentView: View {
                 .toolbar { toolbarContent }
             }
         }
-        .navigationTitle("RarDrop")
+        .navigationTitle("Unpackly")
         .dropDestination(for: URL.self) { urls, _ in
             model.open(urls)
             return !urls.isEmpty

@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="Resources/AppIcon.png" width="128" alt="RarDrop icon">
+  <img src="Resources/AppIcon.png" width="128" alt="Unpackly icon">
 </p>
 
-<h1 align="center">RarDrop</h1>
+<h1 align="center">Unpackly</h1>
 
 <p align="center">
   <b>macOS için hızlı, sade ve tamamen yerel (native) bir RAR açıcı.</b><br>
@@ -17,7 +17,7 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshot-tr.png" width="820" alt="RarDrop ekran görüntüsü">
+  <img src="docs/screenshot-tr.png" width="820" alt="Unpackly ekran görüntüsü">
 </p>
 
 [🇹🇷 Türkçe](#-türkçe) · [🇬🇧 English](#-english)
@@ -26,7 +26,7 @@
 
 ## 🇹🇷 Türkçe
 
-RarDrop, RAR arşivlerini açmak için yazılmış küçük ve hızlı bir macOS uygulamasıdır. SwiftUI ile yazılmıştır,
+Unpackly, RAR arşivlerini açmak için yazılmış küçük ve hızlı bir macOS uygulamasıdır. SwiftUI ile yazılmıştır,
 Apple Silicon ve Intel Mac'lerde yerel olarak çalışır ve RAR'ın sahibi RARLAB'ın resmi **UnRAR** kütüphanesini
 kullanır — bu yüzden her RAR sürümünü (RAR 1.5'ten RAR 7'ye, RAR5 dahil) doğru şekilde açar.
 
@@ -37,7 +37,7 @@ kullanır — bu yüzden her RAR sürümünü (RAR 1.5'ten RAR 7'ye, RAR5 dahil)
 - **Şifreli arşivler:** Dosyaları şifreli veya *dosya adları da şifreli* arşivler. Şifre doğrudan pencerede istenir,
   yanlış şifre anlaşılır şekilde bildirilir.
 - **Çok parçalı arşivler:** `film.part1.rar`, `part01.rar` … veya eski `.rar/.r00/.r01` adlandırması.
-  Hangi parçayı açarsanız açın RarDrop ilk parçayı kendisi bulur; eksik parça varsa adını söyler.
+  Hangi parçayı açarsanız açın Unpackly ilk parçayı kendisi bulur; eksik parça varsa adını söyler.
 - **İçeriğe göz atma:** Klasör ağacı, Finder simgeleri, boyut / sıkıştırılmış boyut / tarih sütunları,
   sıralama ve arama. İstediğiniz dosya veya klasörleri **seçip yalnızca onları** çıkarabilirsiniz.
 - **Akıllı yerleştirme:** Arşivde tek bir öğe varsa doğrudan yerine konur; birden çok öğe varsa arşiv adıyla
@@ -61,12 +61,12 @@ kullanır — bu yüzden her RAR sürümünü (RAR 1.5'ten RAR 7'ye, RAR5 dahil)
 
 #### Seçenek 1 — Hazır uygulamayı indirin
 
-1. [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest) sayfasından `RarDrop-x.y.z.zip` dosyasını indirin.
-2. Zip'i açın ve `RarDrop.app`'i **Uygulamalar** klasörüne sürükleyin.
-3. Uygulama Apple Developer ID ile imzalanmadığı için ilk açılışta macOS uyarı verir. Terminal'de bir kez şunu çalıştırın:
+1. [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest) sayfasından `Unpackly-x.y.z.zip` dosyasını indirin.
+2. Zip'i açın ve `Unpackly.app`'i **Uygulamalar** klasörüne sürükleyin.
+3. Sürüm notarize edilmemişse (Developer ID ile imzalanmamışsa) ilk açılışta macOS uyarı verir. Terminal'de bir kez şunu çalıştırın:
 
    ```bash
-   xattr -dr com.apple.quarantine /Applications/RarDrop.app
+   xattr -dr com.apple.quarantine /Applications/Unpackly.app
    ```
 
    (Ya da Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".)
@@ -77,15 +77,15 @@ Gereken: macOS 14+ ve Xcode (veya Xcode Command Line Tools, Swift 6).
 
 ```bash
 git clone https://github.com/yeneraydemir/RarDrop.git
-cd RarDrop
+cd Unpackly
 ./scripts/build-app.sh --install
 ```
 
-Bu komut Apple Silicon + Intel için evrensel bir uygulama derler, `/Applications/RarDrop.app` olarak kurar ve
+Bu komut Apple Silicon + Intel için evrensel bir uygulama derler, `/Applications/Unpackly.app` olarak kurar ve
 `.rar` dosya türünü macOS'a kaydeder. Kendi bilgisayarınızda derlediğiniz için Gatekeeper uyarısı çıkmaz.
 
-`.rar` dosyalarının her zaman RarDrop ile açılması için: **RarDrop → Ayarlar → Varsayılan Yap** veya Finder'da bir
-`.rar` dosyasına sağ tıklayın → Bilgi Al → Birlikte Aç → RarDrop → **Tümünü Değiştir**.
+`.rar` dosyalarının her zaman Unpackly ile açılması için: **Unpackly → Ayarlar → Varsayılan Yap** veya Finder'da bir
+`.rar` dosyasına sağ tıklayın → Bilgi Al → Birlikte Aç → Unpackly → **Tümünü Değiştir**.
 
 ### Kullanım
 
@@ -112,7 +112,7 @@ Sources/
 │   ├── RarArchive.swift     listeleme, çıkarma, test, ilerleme, iptal, şifre, hata eşleme
 │   ├── RarVolumes.swift     çok parçalı set algılama, imza (magic bytes) kontrolü
 │   └── SmartExtractor.swift geçici klasöre çıkarma + akıllı yerleştirme, üzerine yazmama
-└── RarDrop/             SwiftUI uygulaması (Model + Views)
+└── Unpackly/             SwiftUI uygulaması (Model + Views)
 Tests/RarKitTests/       Swift Testing ile 20 test (RAR4, RAR5, şifreli, başlık şifreli, çok parçalı, bozuk arşiv…)
 scripts/
 ├── build-app.sh         evrensel .app derler, imzalar, isteğe bağlı kurar / zip'ler
@@ -122,37 +122,61 @@ scripts/
 Notlar:
 - UnRAR'ın süreç genelinde paylaşılan bir hata durumu olduğundan tüm arşiv işlemleri tek bir seri kuyrukta
   çalışır; arayüz hiçbir zaman donmaz.
-- Uygulama sandbox'sız çalışır; böylece arşivin yanındaki klasöre doğrudan yazabilir. Masaüstü/İndirilenler gibi
-  klasörler için macOS ilk seferde izin isteyebilir.
+- Uygulama, Mac App Store'un zorunlu tuttuğu **App Sandbox** içinde çalışır. Yalnızca açtığınız/sürüklediğiniz
+  dosyalara ve izin verdiğiniz klasörlere erişir. **İndirilenler** klasörü için izin gerekmez; başka bir klasörde
+  arşivin yanına çıkarmak (veya çok parçalı bir setin diğer parçalarını okumak) için Unpackly o klasöre bir kez izin
+  ister ve bunu hatırlar. İzinler Ayarlar → *Klasör erişimi → Sıfırla* ile temizlenebilir.
+- `Resources/PrivacyInfo.xcprivacy` gizlilik bildirimi: uygulama hiçbir veri toplamaz, izleme yapmaz, ağa çıkmaz.
 
 ### Geliştirme
 
 ```bash
 swift build          # derle
 swift test           # testleri çalıştır
-swift run RarDrop    # .app paketlemeden çalıştır (dosya ilişkilendirmesi olmadan)
-./scripts/build-app.sh --zip   # dağıtım için build/RarDrop-<sürüm>.zip
+swift run Unpackly    # .app paketlemeden çalıştır (dosya ilişkilendirmesi olmadan)
+./scripts/build-app.sh --zip   # dağıtım için build/Unpackly-<sürüm>.zip
 ```
 
 Developer ID sertifikanız varsa: `SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" ./scripts/build-app.sh`
 
+### App Store / imzalı dağıtım
+
+Uygulama App Store'a hazır olacak şekilde yapılandırılmıştır (App Sandbox, gizlilik bildirimi, evrensel ikili,
+uygulama kategorisi, sürüm bilgileri). Göndermek için bir Apple Developer hesabı gerekir; adımlar
+[docs/APP_STORE.md](docs/APP_STORE.md) dosyasında. Kısaca:
+
+```bash
+# App Store Connect'e yüklenecek imzalı .pkg
+SIGN_IDENTITY="Apple Distribution: Adınız (TEAMID)" \
+INSTALLER_IDENTITY="3rd Party Mac Developer Installer: Adınız (TEAMID)" \
+PROVISIONING_PROFILE=~/Downloads/Unpackly.provisionprofile TEAM_ID=TEAMID \
+./scripts/build-app.sh --appstore
+
+# GitHub için Developer ID ile imzalı + notarize edilmiş zip (Gatekeeper uyarısı çıkmaz)
+SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" NOTARY_PROFILE=unpackly \
+./scripts/build-app.sh --notarize
+```
+
+> Ad hakkında: Uygulamanın eski adı *RarDrop* idi. "RAR", Alexander Roshal'ın tescilli markası olduğu için uygulama
+> adında kullanılmıyor; "RAR" yalnızca desteklenen dosya biçimini anlatmak için geçiyor.
+
 ### Lisans
 
-- RarDrop'un kendi kodu **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).
+- Unpackly'un kendi kodu **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).
 - `Sources/CUnrar/unrar` klasöründeki UnRAR kaynak kodu © Alexander Roshal'a aittir ve
   [kendi lisansıyla](Sources/CUnrar/unrar/license.txt) dağıtılır: ücretsiz kullanılabilir, ancak RAR (WinRAR)
   uyumlu bir arşivleyici geliştirmek veya RAR sıkıştırma algoritmasını yeniden oluşturmak için kullanılamaz.
-  RarDrop yalnızca arşiv **açar**, RAR arşivi oluşturmaz.
+  Unpackly yalnızca arşiv **açar**, RAR arşivi oluşturmaz.
 
 ---
 
 ## 🇬🇧 English
 
 <p align="center">
-  <img src="docs/screenshot-en.png" width="820" alt="RarDrop screenshot">
+  <img src="docs/screenshot-en.png" width="820" alt="Unpackly screenshot">
 </p>
 
-RarDrop is a small, fast macOS app for opening RAR archives. It is written in SwiftUI, runs natively on Apple
+Unpackly is a small, fast macOS app for opening RAR archives. It is written in SwiftUI, runs natively on Apple
 Silicon and Intel, and is built on RARLAB's official **UnRAR** library, so every RAR version (1.5 through 7,
 including RAR5) is handled correctly.
 
@@ -161,7 +185,7 @@ including RAR5) is handled correctly.
 - **Drag & drop** onto the window or Dock icon, or double-click in Finder.
 - **All RAR versions:** RAR 1.5–4.x, RAR5 and RAR 7 (large dictionaries).
 - **Encrypted archives:** encrypted files and encrypted file names, with an inline password prompt.
-- **Multi-volume sets:** `.partN.rar` and old `.rar/.r00` naming. Open any part; RarDrop finds the first one and
+- **Multi-volume sets:** `.partN.rar` and old `.rar/.r00` naming. Open any part; Unpackly finds the first one and
   names a missing part if there is one.
 - **Browse before extracting:** folder tree with Finder icons, sizes, dates, sorting and search; extract only the selection.
 - **Smart placement:** a single item goes straight into place, several items get a folder named after the archive.
@@ -175,18 +199,24 @@ including RAR5) is handled correctly.
 
 ### Install
 
-**Download:** grab `RarDrop-x.y.z.zip` from [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest), move
-`RarDrop.app` to Applications and, because the app is not notarized, run once:
+**Download:** grab `Unpackly-x.y.z.zip` from [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest), move
+`Unpackly.app` to Applications and, if the build is not notarized, run once:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/RarDrop.app
+xattr -dr com.apple.quarantine /Applications/Unpackly.app
 ```
+
+The app runs in the **App Sandbox** (required by the Mac App Store): it only touches files you open and folders you
+allow; Downloads needs no permission. It ships a privacy manifest (no data collected, no tracking, no network).
+See [docs/APP_STORE.md](docs/APP_STORE.md) for App Store submission and `./scripts/build-app.sh --notarize` for a
+Developer ID signed, notarized download. *Unpackly was formerly called RarDrop; "RAR" is a registered trademark of
+Alexander Roshal and is only used to describe the file format.*
 
 **Build from source** (macOS 14+, Xcode / Swift 6):
 
 ```bash
 git clone https://github.com/yeneraydemir/RarDrop.git
-cd RarDrop
+cd Unpackly
 ./scripts/build-app.sh --install
 ```
 
@@ -199,7 +229,7 @@ swift build && swift test
 
 ### License
 
-RarDrop's own code is MIT licensed ([LICENSE](LICENSE)). The bundled UnRAR source in `Sources/CUnrar/unrar` is
+Unpackly's own code is MIT licensed ([LICENSE](LICENSE)). The bundled UnRAR source in `Sources/CUnrar/unrar` is
 © Alexander Roshal and distributed under the [UnRAR license](Sources/CUnrar/unrar/license.txt): free to use, but it
 may not be used to develop a RAR (WinRAR) compatible archiver or to re-create the RAR compression algorithm.
-RarDrop only extracts archives; it never creates them.
+Unpackly only extracts archives; it never creates them.

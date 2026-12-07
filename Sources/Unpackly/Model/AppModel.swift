@@ -7,7 +7,7 @@ import UniformTypeIdentifiers
 /// Runs all UnRAR work on one serial background queue, so the main thread never blocks
 /// and archives are processed one after another.
 final class UnrarWorker: Sendable {
-    private let queue = DispatchQueue(label: "app.rardrop.unrar", qos: .userInitiated)
+    private let queue = DispatchQueue(label: "app.unpackly.unrar", qos: .userInitiated)
 
     func run<T: Sendable>(_ work: @escaping @Sendable () throws -> T) async throws -> T {
         try await withCheckedThrowingContinuation { continuation in
@@ -47,6 +47,14 @@ final class AppModel {
             }
         }
 
+        // In the sandbox, other parts of a multi-volume set are only readable with folder access.
+        for folder in Set(candidates.filter(RarVolumes.isVolumeName).map { $0.deletingLastPathComponent() }) {
+            FolderAccess.shared.requestAccess(
+                to: folder,
+                reason: String(localized: "Unpackly needs access to this folder to read all parts of the multi-volume archive."),
+                needsWrite: false)
+        }
+
         let autoExtract = fromFinder && Prefs.finderActionValue == .extract
         var lastAdded: ArchiveItem?
         for url in RarVolumes.uniqueArchives(from: candidates) {
@@ -79,7 +87,7 @@ final class AppModel {
 
     // MARK: - Reading
 
-    func load(_ item: ArchiveItem) {
+    func load(_ item: ArchiveItem, retriedForAccess: Bool = false) {
         item.phase = .loading
         let url = item.url
         let password = item.password
@@ -97,6 +105,17 @@ final class AppModel {
                 item.phase = .locked(wrongPassword: false)
             } catch RarError.wrongPassword {
                 item.phase = .locked(wrongPassword: true)
+            } catch RarError.missingVolume(let name) where !retriedForAccess {
+                // The part may exist but be outside the sandbox: ask for the folder and try again.
+                let folder = item.url.deletingLastPathComponent()
+                if FolderAccess.shared.requestAccess(
+                    to: folder,
+                    reason: String(localized: "Unpackly needs access to this folder to read all parts of the multi-volume archive."),
+                    needsWrite: false) {
+                    load(item, retriedForAccess: true)
+                } else {
+                    item.phase = .failed(RarError.missingVolume(name).localizedDescription)
+                }
             } catch {
                 item.phase = .failed(error.localizedDescription)
             }
@@ -123,9 +142,18 @@ final class AppModel {
         switch Prefs.destinationModeValue {
         case .nextToArchive:
             let folder = item.url.deletingLastPathComponent()
-            return FileManager.default.isWritableFile(atPath: folder.path) ? folder : nil
+            let ok = FolderAccess.shared.requestAccess(
+                to: folder,
+                reason: String(localized: "Unpackly needs permission to save the extracted files in this folder."),
+                needsWrite: true)
+            return ok ? folder : nil
         case .custom:
-            return Prefs.customDestinationURL
+            let folder = Prefs.customDestinationURL
+            let ok = FolderAccess.shared.requestAccess(
+                to: folder,
+                reason: String(localized: "Unpackly needs permission to save the extracted files in this folder."),
+                needsWrite: true)
+            return ok ? folder : nil
         case .ask:
             return nil
         }
@@ -156,7 +184,9 @@ final class AppModel {
         panel.directoryURL = directory
         panel.message = String(localized: "Choose where to extract the files")
         panel.prompt = String(localized: "Extract Here")
-        return panel.runModal() == .OK ? panel.url : nil
+        guard panel.runModal() == .OK, let url = panel.url else { return nil }
+        FolderAccess.shared.remember(url)
+        return url
     }
 
     func extract(_ item: ArchiveItem, selection: Set<String>? = nil) {
@@ -246,7 +276,8 @@ final class AppModel {
         if defaults.bool(forKey: Prefs.revealInFinder) {
             NSWorkspace.shared.activateFileViewerSelecting([report.outputURL])
         }
-        if wholeArchive && defaults.bool(forKey: Prefs.trashArchive) {
+        if wholeArchive && defaults.bool(forKey: Prefs.trashArchive)
+            && FolderAccess.shared.canWrite(item.url.deletingLastPathComponent()) {
             let volumes = Set((item.info?.volumes ?? []) + report.volumes + [item.url])
             for volume in volumes { try? FileManager.default.trashItem(at: volume, resultingItemURL: nil) }
         }

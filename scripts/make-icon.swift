@@ -1,5 +1,5 @@
 #!/usr/bin/env swift
-// Draws RarDrop's app icon and writes an .icns file.
+// Draws Unpackly's app icon and writes an .icns file.
 // Usage: swift scripts/make-icon.swift Resources/AppIcon.icns
 
 import AppKit
@@ -100,7 +100,7 @@ func drawIcon(size: CGFloat) -> NSBitmapImageRep {
 }
 
 let fm = FileManager.default
-let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("RarDrop-\(UUID().uuidString).iconset")
+let iconset = URL(fileURLWithPath: NSTemporaryDirectory()).appendingPathComponent("Unpackly-\(UUID().uuidString).iconset")
 try! fm.createDirectory(at: iconset, withIntermediateDirectories: true)
 
 for base in [16, 32, 128, 256, 512] {

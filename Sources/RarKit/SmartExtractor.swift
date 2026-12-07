@@ -28,7 +28,7 @@ public enum SmartExtractor {
         let fm = FileManager.default
         try fm.createDirectory(at: destination, withIntermediateDirectories: true)
 
-        let staging = destination.appendingPathComponent(".rardrop-\(UUID().uuidString)", isDirectory: true)
+        let staging = destination.appendingPathComponent(".unpackly-\(UUID().uuidString)", isDirectory: true)
         try fm.createDirectory(at: staging, withIntermediateDirectories: true)
         defer { try? fm.removeItem(at: staging) }
 

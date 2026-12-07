@@ -10,13 +10,13 @@
 		<string>tr</string>
 	</array>
 	<key>CFBundleDisplayName</key>
-	<string>RarDrop</string>
+	<string>Unpackly</string>
 	<key>CFBundleName</key>
-	<string>RarDrop</string>
+	<string>Unpackly</string>
 	<key>CFBundleExecutable</key>
-	<string>RarDrop</string>
+	<string>Unpackly</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.yeneraydemir.RarDrop</string>
+	<string>com.yeneraydemir.Unpackly</string>
 	<key>CFBundleIconFile</key>
 	<string>AppIcon</string>
 	<key>CFBundlePackageType</key>
@@ -36,7 +36,7 @@
 	<key>NSSupportsAutomaticTermination</key>
 	<false/>
 	<key>NSHumanReadableCopyright</key>
-	<string>© 2026 RarDrop contributors · MIT License · UnRAR © Alexander Roshal</string>
+	<string>© 2026 Unpackly contributors · MIT License · UnRAR © Alexander Roshal</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>
@@ -62,7 +62,7 @@
 			<string>Alternate</string>
 			<key>LSItemContentTypes</key>
 			<array>
-				<string>com.yeneraydemir.rardrop.rar-volume</string>
+				<string>com.yeneraydemir.unpackly.rar-volume</string>
 			</array>
 		</dict>
 	</array>
@@ -96,7 +96,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>com.yeneraydemir.rardrop.rar-volume</string>
+			<string>com.yeneraydemir.unpackly.rar-volume</string>
 			<key>UTTypeDescription</key>
 			<string>RAR Volume</string>
 			<key>UTTypeConformsTo</key>

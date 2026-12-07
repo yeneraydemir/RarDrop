@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 @main
-struct RarDropApp: App {
+struct UnpacklyApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
     @State private var model = AppModel.shared
 
@@ -11,7 +11,7 @@ struct RarDropApp: App {
     }
 
     var body: some Scene {
-        Window("RarDrop", id: "main") {
+        Window("Unpackly", id: "main") {
             ContentView()
                 .environment(model)
                 .frame(minWidth: 780, minHeight: 500)
@@ -72,19 +72,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func applicationWillFinishLaunching(_ notification: Notification) {
+        // Must run before Finder hands over files in application(_:open:).
+        MainActor.assumeIsolated { FolderAccess.shared.restore() }
+    }
+
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Developer aid: RARDROP_SNAPSHOT=/path/shot.png renders the window to a PNG after a delay.
-        if let path = ProcessInfo.processInfo.environment["RARDROP_SNAPSHOT"] {
-            let delay = Double(ProcessInfo.processInfo.environment["RARDROP_SNAPSHOT_DELAY"] ?? "") ?? 2.5
+        #if DEBUG
+        // Developer aid: UNPACKLY_SNAPSHOT=/path/shot.png renders the window to a PNG after a delay.
+        if let path = ProcessInfo.processInfo.environment["UNPACKLY_SNAPSHOT"] {
+            let delay = Double(ProcessInfo.processInfo.environment["UNPACKLY_SNAPSHOT_DELAY"] ?? "") ?? 2.5
             DispatchQueue.main.asyncAfter(deadline: .now() + delay) {
                 guard let window = NSApp.windows.first(where: { $0.isVisible && $0.contentView != nil }),
                       let view = window.contentView?.superview ?? window.contentView,
                       let rep = view.bitmapImageRepForCachingDisplay(in: view.bounds) else { return }
                 view.cacheDisplay(in: view.bounds, to: rep)
                 try? rep.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: path))
-                if ProcessInfo.processInfo.environment["RARDROP_SNAPSHOT_QUIT"] != nil { exit(0) }
+                if ProcessInfo.processInfo.environment["UNPACKLY_SNAPSHOT_QUIT"] != nil { exit(0) }
             }
         }
+        #endif
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {

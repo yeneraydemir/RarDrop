@@ -72,6 +72,15 @@ private struct GeneralSettings: View {
             Section {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
+                        Text("Folder access")
+                        Text("Unpackly runs in the macOS App Sandbox and only touches folders you allow. Downloads is always allowed.")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                    Spacer()
+                    Button("Reset") { FolderAccess.shared.forgetAll() }
+                }
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
                         Text("Default app for RAR files")
                         if let defaultAppMessage {
                             Text(defaultAppMessage).font(.caption).foregroundStyle(.secondary)
@@ -94,6 +103,7 @@ private struct GeneralSettings: View {
         panel.directoryURL = URL(fileURLWithPath: customDestination)
         if panel.runModal() == .OK, let url = panel.url {
             customDestination = url.path
+            FolderAccess.shared.remember(url)
         }
     }
 
@@ -111,7 +121,7 @@ private struct GeneralSettings: View {
                     continue
                 }
             }
-            defaultAppMessage = ok ? "RarDrop now opens .rar files." : "macOS didn't allow the change."
+            defaultAppMessage = ok ? "Unpackly now opens .rar files." : "macOS didn't allow the change."
         }
     }
 }
@@ -128,7 +138,7 @@ private struct AboutView: View {
             if let icon = NSApp.applicationIconImage {
                 Image(nsImage: icon).resizable().frame(width: 96, height: 96)
             }
-            Text("RarDrop").font(.title.weight(.bold))
+            Text("Unpackly").font(.title.weight(.bold))
             Text("Version \(version)").foregroundStyle(.secondary)
             Text("A fast, native RAR extractor for macOS.")
             Divider().padding(.horizontal, 60)

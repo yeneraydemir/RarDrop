@@ -21,6 +21,11 @@ public enum RarVolumes {
             && bytes[4] == 0x1A && bytes[5] == 0x07 && (bytes[6] == 0x00 || bytes[6] == 0x01)
     }
 
+    /// True for names that follow a multi-volume pattern (`.partN.rar`, `.r00`, …).
+    public static func isVolumeName(_ url: URL) -> Bool {
+        partMatch(url.lastPathComponent) != nil || isOldStyleVolumeExtension(url.pathExtension.lowercased())
+    }
+
     /// For any part of a multi-volume set, returns the first volume if it exists next to it.
     public static func firstVolume(for url: URL) -> URL {
         let directory = url.deletingLastPathComponent()

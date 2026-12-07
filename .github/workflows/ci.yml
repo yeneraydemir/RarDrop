@@ -18,5 +18,5 @@ jobs:
         run: ./scripts/build-app.sh --zip
       - uses: actions/upload-artifact@v4
         with:
-          name: RarDrop
-          path: build/RarDrop-*.zip
+          name: Unpackly
+          path: build/Unpackly-*.zip

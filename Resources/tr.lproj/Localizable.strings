@@ -1,4 +1,4 @@
-/* RarDrop — Türkçe */
+/* Unpackly — Türkçe */
 
 /* Menus & commands */
 "Open…" = "Aç…";
@@ -120,7 +120,7 @@
 "Move the archive to the Trash" = "Arşivi Çöp Sepeti’ne taşı";
 "Default app for RAR files" = "RAR dosyaları için varsayılan uygulama";
 "Make Default" = "Varsayılan Yap";
-"RarDrop now opens .rar files." = ".rar dosyaları artık RarDrop ile açılıyor.";
+"Unpackly now opens .rar files." = ".rar dosyaları artık Unpackly ile açılıyor.";
 "macOS didn't allow the change." = "macOS bu değişikliğe izin vermedi.";
 "Version %@" = "Sürüm %@";
 "A fast, native RAR extractor for macOS." = "macOS için hızlı, yerel bir RAR açıcı.";
@@ -142,3 +142,10 @@
 "Not enough memory to extract this archive." = "Bu arşivi çıkarmak için yeterli bellek yok.";
 "This archive uses a format that is not supported." = "Bu arşiv desteklenmeyen bir biçim kullanıyor.";
 "An unknown error occurred (code %lld)." = "Bilinmeyen bir hata oluştu (kod %lld).";
+
+/* Sandbox / folder access */
+"Allow Access" = "Erişime İzin Ver";
+"Unpackly needs access to this folder to read all parts of the multi-volume archive." = "Çok parçalı arşivin tüm parçalarını okuyabilmesi için Unpackly’nin bu klasöre erişmesi gerekiyor.";
+"Unpackly needs permission to save the extracted files in this folder." = "Unpackly’nin çıkarılan dosyaları bu klasöre kaydetmek için izne ihtiyacı var.";
+"Folder access" = "Klasör erişimi";
+"Unpackly runs in the macOS App Sandbox and only touches folders you allow. Downloads is always allowed." = "Unpackly macOS App Sandbox içinde çalışır ve yalnızca izin verdiğiniz klasörlere dokunur. İndirilenler klasörüne her zaman izin vardır.";
