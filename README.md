@@ -1,0 +1,205 @@
+<p align="center">
+  <img src="Resources/AppIcon.png" width="128" alt="RarDrop icon">
+</p>
+
+<h1 align="center">RarDrop</h1>
+
+<p align="center">
+  <b>macOS için hızlı, sade ve tamamen yerel (native) bir RAR açıcı.</b><br>
+  A fast, clean, fully native RAR extractor for macOS.
+</p>
+
+<p align="center">
+  <img alt="macOS 14+" src="https://img.shields.io/badge/macOS-14%2B-blue">
+  <img alt="Swift 6" src="https://img.shields.io/badge/Swift-6-orange">
+  <img alt="Universal" src="https://img.shields.io/badge/Apple%20Silicon%20%2B%20Intel-universal-purple">
+  <img alt="License" src="https://img.shields.io/badge/license-MIT-green">
+</p>
+
+<p align="center">
+  <img src="docs/screenshot-tr.png" width="820" alt="RarDrop ekran görüntüsü">
+</p>
+
+[🇹🇷 Türkçe](#-türkçe) · [🇬🇧 English](#-english)
+
+---
+
+## 🇹🇷 Türkçe
+
+RarDrop, RAR arşivlerini açmak için yazılmış küçük ve hızlı bir macOS uygulamasıdır. SwiftUI ile yazılmıştır,
+Apple Silicon ve Intel Mac'lerde yerel olarak çalışır ve RAR'ın sahibi RARLAB'ın resmi **UnRAR** kütüphanesini
+kullanır — bu yüzden her RAR sürümünü (RAR 1.5'ten RAR 7'ye, RAR5 dahil) doğru şekilde açar.
+
+### Özellikler
+
+- **Sürükle-bırak:** Arşivleri pencereye, Dock simgesine bırakın ya da Finder'da çift tıklayın.
+- **Tüm RAR sürümleri:** RAR 1.5 – 4.x, RAR5 ve RAR 7 (büyük sözlük boyutları dahil).
+- **Şifreli arşivler:** Dosyaları şifreli veya *dosya adları da şifreli* arşivler. Şifre doğrudan pencerede istenir,
+  yanlış şifre anlaşılır şekilde bildirilir.
+- **Çok parçalı arşivler:** `film.part1.rar`, `part01.rar` … veya eski `.rar/.r00/.r01` adlandırması.
+  Hangi parçayı açarsanız açın RarDrop ilk parçayı kendisi bulur; eksik parça varsa adını söyler.
+- **İçeriğe göz atma:** Klasör ağacı, Finder simgeleri, boyut / sıkıştırılmış boyut / tarih sütunları,
+  sıralama ve arama. İstediğiniz dosya veya klasörleri **seçip yalnızca onları** çıkarabilirsiniz.
+- **Akıllı yerleştirme:** Arşivde tek bir öğe varsa doğrudan yerine konur; birden çok öğe varsa arşiv adıyla
+  bir klasör oluşturulur. **Var olan hiçbir dosyanın üzerine yazılmaz** (`Klasör 2`, `dosya 2.txt` …).
+- **Güvenli çıkarma:** Dosyalar önce gizli geçici bir klasöre açılır, iş bitince yerine taşınır. İptal edilen
+  veya hata veren işlem hedef klasörde iz bırakmaz.
+- **Canlı ilerleme:** Yüzde, hız (MB/sn), kalan süre, o an açılan dosya ve Dock simgesinde yüzde rozeti. İstediğiniz an iptal.
+- **Bütünlük testi:** Çıkarmadan tüm dosyaların sağlama (CRC/BLAKE2) değerlerini doğrulayın (⌘T).
+- **Sıra (kuyruk):** Birden fazla arşiv bırakın, "Tümünü Çıkar" ile sırayla açılsın.
+- **Ayarlar:** Finder'dan açınca hemen çıkar / önce içeriği göster, hedef klasör (arşivin yanı / her seferinde sor /
+  sabit klasör), klasör oluşturma kuralı, Finder'da göster, ses çal, arşivi Çöp'e taşı, iş bitince uygulamadan çık,
+  RAR dosyaları için varsayılan uygulama yap.
+- **Türkçe ve İngilizce** arayüz (sistem diline göre otomatik).
+
+<p align="center">
+  <img src="docs/screenshot-drop.png" width="400" alt="Boş ekran">
+  <img src="docs/screenshot-password.png" width="400" alt="Şifre ekranı">
+</p>
+
+### Kurulum
+
+#### Seçenek 1 — Hazır uygulamayı indirin
+
+1. [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest) sayfasından `RarDrop-x.y.z.zip` dosyasını indirin.
+2. Zip'i açın ve `RarDrop.app`'i **Uygulamalar** klasörüne sürükleyin.
+3. Uygulama Apple Developer ID ile imzalanmadığı için ilk açılışta macOS uyarı verir. Terminal'de bir kez şunu çalıştırın:
+
+   ```bash
+   xattr -dr com.apple.quarantine /Applications/RarDrop.app
+   ```
+
+   (Ya da Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".)
+
+#### Seçenek 2 — Kaynaktan derleyin (önerilen)
+
+Gereken: macOS 14+ ve Xcode (veya Xcode Command Line Tools, Swift 6).
+
+```bash
+git clone https://github.com/yeneraydemir/RarDrop.git
+cd RarDrop
+./scripts/build-app.sh --install
+```
+
+Bu komut Apple Silicon + Intel için evrensel bir uygulama derler, `/Applications/RarDrop.app` olarak kurar ve
+`.rar` dosya türünü macOS'a kaydeder. Kendi bilgisayarınızda derlediğiniz için Gatekeeper uyarısı çıkmaz.
+
+`.rar` dosyalarının her zaman RarDrop ile açılması için: **RarDrop → Ayarlar → Varsayılan Yap** veya Finder'da bir
+`.rar` dosyasına sağ tıklayın → Bilgi Al → Birlikte Aç → RarDrop → **Tümünü Değiştir**.
+
+### Kullanım
+
+| İşlem | Nasıl |
+| --- | --- |
+| Arşiv aç | Pencereye / Dock simgesine sürükleyin, Finder'da çift tıklayın veya ⌘O |
+| Çıkar | **Çıkar** düğmesi, Return veya ⌘E |
+| Yalnızca seçilenleri çıkar | Tabloda dosya/klasör seçin → **Seçilenleri Çıkar** |
+| Hepsini çıkar | ⇧⌘E |
+| Bütünlüğü doğrula | ⌘T |
+| Finder'da göster | ⌘R |
+| Listeden kaldır | ⌘⌫ |
+| Ayarlar | ⌘, |
+
+### Mimari
+
+```
+Sources/
+├── CUnrar/              C++ hedefi: resmi UnRAR 7.3.2 kaynağı (değiştirilmeden) + küçük bir C köprüsü
+│   ├── unrar/           RARLAB UnRAR kaynak kodu (license.txt ile birlikte)
+│   ├── bridge.cpp       UnRAR DLL API'sini Swift dostu, UTF-8 tabanlı bir C API'sine çevirir
+│   └── include/CUnrar.h
+├── RarKit/              Swift kütüphanesi (UI'dan bağımsız, test edilebilir)
+│   ├── RarArchive.swift     listeleme, çıkarma, test, ilerleme, iptal, şifre, hata eşleme
+│   ├── RarVolumes.swift     çok parçalı set algılama, imza (magic bytes) kontrolü
+│   └── SmartExtractor.swift geçici klasöre çıkarma + akıllı yerleştirme, üzerine yazmama
+└── RarDrop/             SwiftUI uygulaması (Model + Views)
+Tests/RarKitTests/       Swift Testing ile 20 test (RAR4, RAR5, şifreli, başlık şifreli, çok parçalı, bozuk arşiv…)
+scripts/
+├── build-app.sh         evrensel .app derler, imzalar, isteğe bağlı kurar / zip'ler
+└── make-icon.swift      uygulama simgesini kodla çizer (.icns)
+```
+
+Notlar:
+- UnRAR'ın süreç genelinde paylaşılan bir hata durumu olduğundan tüm arşiv işlemleri tek bir seri kuyrukta
+  çalışır; arayüz hiçbir zaman donmaz.
+- Uygulama sandbox'sız çalışır; böylece arşivin yanındaki klasöre doğrudan yazabilir. Masaüstü/İndirilenler gibi
+  klasörler için macOS ilk seferde izin isteyebilir.
+
+### Geliştirme
+
+```bash
+swift build          # derle
+swift test           # testleri çalıştır
+swift run RarDrop    # .app paketlemeden çalıştır (dosya ilişkilendirmesi olmadan)
+./scripts/build-app.sh --zip   # dağıtım için build/RarDrop-<sürüm>.zip
+```
+
+Developer ID sertifikanız varsa: `SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" ./scripts/build-app.sh`
+
+### Lisans
+
+- RarDrop'un kendi kodu **MIT** lisanslıdır — bkz. [LICENSE](LICENSE).
+- `Sources/CUnrar/unrar` klasöründeki UnRAR kaynak kodu © Alexander Roshal'a aittir ve
+  [kendi lisansıyla](Sources/CUnrar/unrar/license.txt) dağıtılır: ücretsiz kullanılabilir, ancak RAR (WinRAR)
+  uyumlu bir arşivleyici geliştirmek veya RAR sıkıştırma algoritmasını yeniden oluşturmak için kullanılamaz.
+  RarDrop yalnızca arşiv **açar**, RAR arşivi oluşturmaz.
+
+---
+
+## 🇬🇧 English
+
+<p align="center">
+  <img src="docs/screenshot-en.png" width="820" alt="RarDrop screenshot">
+</p>
+
+RarDrop is a small, fast macOS app for opening RAR archives. It is written in SwiftUI, runs natively on Apple
+Silicon and Intel, and is built on RARLAB's official **UnRAR** library, so every RAR version (1.5 through 7,
+including RAR5) is handled correctly.
+
+### Features
+
+- **Drag & drop** onto the window or Dock icon, or double-click in Finder.
+- **All RAR versions:** RAR 1.5–4.x, RAR5 and RAR 7 (large dictionaries).
+- **Encrypted archives:** encrypted files and encrypted file names, with an inline password prompt.
+- **Multi-volume sets:** `.partN.rar` and old `.rar/.r00` naming. Open any part; RarDrop finds the first one and
+  names a missing part if there is one.
+- **Browse before extracting:** folder tree with Finder icons, sizes, dates, sorting and search; extract only the selection.
+- **Smart placement:** a single item goes straight into place, several items get a folder named after the archive.
+  **Nothing is ever overwritten.**
+- **Safe extraction:** files go to a hidden staging folder first; cancelled or failed runs leave no trace.
+- **Live progress:** percentage, speed, time left, current file, Dock badge, cancel at any time.
+- **Integrity test** without extracting (⌘T), **queue** with Extract All (⇧⌘E).
+- **Settings:** Finder behaviour, destination (next to archive / ask / fixed folder), folder policy, reveal in Finder,
+  sound, move archive to Trash, quit when done, make default app for `.rar`.
+- **English and Turkish** UI.
+
+### Install
+
+**Download:** grab `RarDrop-x.y.z.zip` from [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest), move
+`RarDrop.app` to Applications and, because the app is not notarized, run once:
+
+```bash
+xattr -dr com.apple.quarantine /Applications/RarDrop.app
+```
+
+**Build from source** (macOS 14+, Xcode / Swift 6):
+
+```bash
+git clone https://github.com/yeneraydemir/RarDrop.git
+cd RarDrop
+./scripts/build-app.sh --install
+```
+
+### Development
+
+```bash
+swift build && swift test
+./scripts/build-app.sh --zip
+```
+
+### License
+
+RarDrop's own code is MIT licensed ([LICENSE](LICENSE)). The bundled UnRAR source in `Sources/CUnrar/unrar` is
+© Alexander Roshal and distributed under the [UnRAR license](Sources/CUnrar/unrar/license.txt): free to use, but it
+may not be used to develop a RAR (WinRAR) compatible archiver or to re-create the RAR compression algorithm.
+RarDrop only extracts archives; it never creates them.

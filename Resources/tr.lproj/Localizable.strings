@@ -1,0 +1,144 @@
+/* RarDrop — Türkçe */
+
+/* Menus & commands */
+"Open…" = "Aç…";
+"Archive" = "Arşiv";
+"Extract" = "Çıkar";
+"Extract All" = "Tümünü Çıkar";
+"Verify Integrity" = "Bütünlüğü Doğrula";
+"Show in Finder" = "Finder’da Göster";
+"Remove from List" = "Listeden Kaldır";
+"Show Extracted Files" = "Çıkarılan Dosyaları Göster";
+"Open" = "Aç";
+"Clear Finished" = "Bitenleri Temizle";
+"Open archives (⌘O)" = "Arşiv aç (⌘O)";
+"Extract every ready archive (⇧⌘E)" = "Hazır tüm arşivleri çıkar (⇧⌘E)";
+"Remove finished archives from the list" = "Biten arşivleri listeden kaldır";
+
+/* App delegate */
+"Extraction in progress" = "Çıkarma işlemi sürüyor";
+"Quitting now will cancel the running extraction." = "Şimdi çıkarsanız devam eden işlem iptal edilir.";
+"Keep Extracting" = "Devam Et";
+"Quit" = "Çık";
+
+/* Open panel */
+"Choose RAR archives to open" = "Açılacak RAR arşivlerini seçin";
+"Choose where to extract the files" = "Dosyaların çıkarılacağı yeri seçin";
+"Extract Here" = "Buraya Çıkar";
+
+/* Drop zone */
+"Drop RAR archives here" = "RAR arşivlerini buraya bırakın";
+"Release to open" = "Açmak için bırakın";
+"RAR 1.5 – 7 · RAR5 · password protected · multi-volume" = "RAR 1.5 – 7 · RAR5 · şifreli · çok parçalı";
+"Choose Archives…" = "Arşiv Seç…";
+"Double-click a .rar file in Finder" = "Finder’da .rar dosyasına çift tıklayın";
+"Drop archives on the Dock icon" = "Arşivleri Dock simgesine bırakın";
+"Customize in Settings (⌘,)" = "Ayarlar’dan özelleştirin (⌘,)";
+"Drop to add archives" = "Eklemek için bırakın";
+
+/* Sidebar */
+"Archives" = "Arşivler";
+"No Archive Selected" = "Arşiv Seçilmedi";
+"Select an archive in the sidebar." = "Kenar çubuğundan bir arşiv seçin.";
+"Reading…" = "Okunuyor…";
+"Password required" = "Şifre gerekli";
+"Waiting…" = "Bekliyor…";
+"Verifying…" = "Doğrulanıyor…";
+"Extracting…" = "Çıkarılıyor…";
+"Extracted" = "Çıkarıldı";
+"Archive is OK" = "Arşiv sağlam";
+"%lld files · %@" = "%lld dosya · %@";
+
+/* Detail */
+"Search in archive" = "Arşivde ara";
+"Reading archive…" = "Arşiv okunuyor…";
+"Something went wrong" = "Bir sorun oluştu";
+"Try Again" = "Tekrar Dene";
+"Every file passed its checksum test." = "Tüm dosyalar sağlama testini geçti.";
+"Files" = "Dosya";
+"Unpacked size" = "Açılmış boyut";
+"Archive size" = "Arşiv boyutu";
+"Compression" = "Kazanç";
+"Encrypted names" = "Adlar şifreli";
+"Encrypted" = "Şifreli";
+"%lld parts" = "%lld parça";
+"Solid" = "Katı (solid)";
+"Recovery record" = "Kurtarma kaydı";
+"Locked" = "Kilitli";
+"Extract to" = "Çıkarılacak yer";
+"Ask when extracting" = "Çıkarırken sor";
+"Reset" = "Sıfırla";
+"Change…" = "Değiştir…";
+"This archive is password protected" = "Bu arşiv şifre korumalı";
+"That password didn't work. Please try again." = "Şifre yanlış. Lütfen tekrar deneyin.";
+"Enter the password to unlock it." = "Açmak için şifreyi girin.";
+"Password" = "Şifre";
+"Hide password" = "Şifreyi gizle";
+"Show password" = "Şifreyi göster";
+"Unlock" = "Kilidi Aç";
+"Extraction complete" = "Çıkarma tamamlandı";
+"%lld files · %@ → %@" = "%lld dosya · %@ → %@";
+"Cancel" = "Vazgeç";
+"Verifying checksums…" = "Sağlama değerleri doğrulanıyor…";
+"Verify" = "Doğrula";
+"Test every file's checksum without extracting (⌘T)" = "Çıkarmadan tüm dosyaların sağlamasını test et (⌘T)";
+"Extract Selected (%lld)" = "Seçilenleri Çıkar (%lld)";
+"Extract Again" = "Yeniden Çıkar";
+"%lld files, %@" = "%lld dosya, %@";
+"%lld selected" = "%lld seçili";
+"Waiting for other archives…" = "Diğer arşivler bekleniyor…";
+"%@ of %@" = "%@ / %@";
+"· %@ left" = "· %@ kaldı";
+
+/* Contents table */
+"Name" = "Ad";
+"Size" = "Boyut";
+"Packed" = "Sıkıştırılmış";
+"Modified" = "Değiştirilme";
+
+/* Settings */
+"General" = "Genel";
+"About" = "Hakkında";
+"When opening from Finder" = "Finder’dan açıldığında";
+"Extract immediately" = "Hemen çıkar";
+"Show contents first" = "Önce içeriği göster";
+"Quit after extracting files opened from Finder" = "Finder’dan açılan dosyalar çıkarılınca uygulamadan çık";
+"Destination" = "Hedef";
+"Same folder as the archive" = "Arşivle aynı klasör";
+"Ask every time" = "Her seferinde sor";
+"A fixed folder" = "Sabit bir klasör";
+"Folder" = "Klasör";
+"Choose…" = "Seç…";
+"Create a folder" = "Klasör oluştur";
+"Only when needed" = "Yalnızca gerektiğinde";
+"Always" = "Her zaman";
+"Never" = "Asla";
+"“Only when needed” puts a single file or folder directly in place and wraps several items in a folder named after the archive. Existing files are never overwritten." = "“Yalnızca gerektiğinde”: tek bir dosya ya da klasör doğrudan yerine konur; birden fazla öğe arşivin adını taşıyan bir klasöre toplanır. Var olan dosyaların üzerine asla yazılmaz.";
+"After extraction" = "Çıkardıktan sonra";
+"Show the files in Finder" = "Dosyaları Finder’da göster";
+"Play a sound" = "Ses çal";
+"Move the archive to the Trash" = "Arşivi Çöp Sepeti’ne taşı";
+"Default app for RAR files" = "RAR dosyaları için varsayılan uygulama";
+"Make Default" = "Varsayılan Yap";
+"RarDrop now opens .rar files." = ".rar dosyaları artık RarDrop ile açılıyor.";
+"macOS didn't allow the change." = "macOS bu değişikliğe izin vermedi.";
+"Version %@" = "Sürüm %@";
+"A fast, native RAR extractor for macOS." = "macOS için hızlı, yerel bir RAR açıcı.";
+"Uses the UnRAR library by Alexander Roshal (API v%lld). UnRAR source code may not be used to develop a RAR (WinRAR) compatible archiver." = "Alexander Roshal’ın UnRAR kütüphanesini kullanır (API v%lld). UnRAR kaynak kodu, RAR (WinRAR) uyumlu bir arşivleyici geliştirmek için kullanılamaz.";
+
+/* Errors */
+"This archive is password protected." = "Bu arşiv şifre korumalı.";
+"The password is incorrect." = "Şifre yanlış.";
+"Extraction was cancelled." = "Çıkarma işlemi iptal edildi.";
+"A part of the multi-volume archive is missing: %@" = "Çok parçalı arşivin bir parçası eksik: %@";
+"This file is not a valid RAR archive." = "Bu dosya geçerli bir RAR arşivi değil.";
+"The archive is damaged (%@)." = "Arşiv bozuk (%@).";
+"The archive is damaged." = "Arşiv bozuk.";
+"The archive could not be opened." = "Arşiv açılamadı.";
+"Could not create file: %@" = "Dosya oluşturulamadı: %@";
+"Could not create a file in the destination folder." = "Hedef klasörde dosya oluşturulamadı.";
+"Could not write to disk. Check free space and permissions." = "Diske yazılamadı. Boş alanı ve izinleri kontrol edin.";
+"The archive could not be read." = "Arşiv okunamadı.";
+"Not enough memory to extract this archive." = "Bu arşivi çıkarmak için yeterli bellek yok.";
+"This archive uses a format that is not supported." = "Bu arşiv desteklenmeyen bir biçim kullanıyor.";
+"An unknown error occurred (code %lld)." = "Bilinmeyen bir hata oluştu (kod %lld).";
