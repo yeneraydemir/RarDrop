@@ -1,4 +1,4 @@
-# Pushing a tag such as v1.2.0 builds that version and publishes it on the Releases page.
+# A new tag such as v1.2.0 (pushed, or created on the "New release" page) builds that version and publishes it on the Releases page.
 name: Release
 
 on:
@@ -22,6 +22,8 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: >
-          gh release create "$GITHUB_REF_NAME" build/Unpackly-*.pkg build/Unpackly-*.zip
-          --verify-tag --title "Unpackly ${GITHUB_REF_NAME#v}" --generate-notes
+        # The release already exists when the tag was created on GitHub's "New release" page.
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 ||
+            gh release create "$GITHUB_REF_NAME" --verify-tag --title "Unpackly ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" build/Unpackly-*.pkg build/Unpackly-*.zip --clobber
