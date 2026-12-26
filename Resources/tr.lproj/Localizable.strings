@@ -149,3 +149,9 @@
 "Unpackly needs permission to save the extracted files in this folder." = "Unpackly’nin çıkarılan dosyaları bu klasöre kaydetmek için izne ihtiyacı var.";
 "Folder access" = "Klasör erişimi";
 "Unpackly runs in the macOS App Sandbox and only touches folders you allow. Downloads is always allowed." = "Unpackly macOS App Sandbox içinde çalışır ve yalnızca izin verdiğiniz klasörlere dokunur. İndirilenler klasörüne her zaman izin vardır.";
+
+/* Install advice */
+"Move Unpackly to the Applications folder?" = "Unpackly Uygulamalar klasörüne taşınsın mı?";
+"Unpackly is not installed yet. Drag it into the Applications folder to see it in Launchpad and Spotlight and to open .rar files with it." = "Unpackly henüz yüklenmedi. Launchpad’de ve Spotlight’ta görünmesi ve .rar dosyalarını açabilmesi için uygulamayı Uygulamalar klasörüne sürükleyin.";
+"Quit and Open Applications" = "Çık ve Uygulamalar’ı Aç";
+"Not Now" = "Şimdi Değil";

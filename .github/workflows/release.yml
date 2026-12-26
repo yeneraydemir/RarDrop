@@ -1,0 +1,27 @@
+# Pushing a tag such as v1.2.0 builds that version and publishes it on the Releases page.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run tests
+        run: swift test
+      - name: Build app, zip and installer
+        run: VERSION="${GITHUB_REF_NAME#v}" ./scripts/build-app.sh --zip --pkg
+      - name: Install the .pkg and check the result
+        run: ./scripts/check-install.sh pkg
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: >
+          gh release create "$GITHUB_REF_NAME" build/Unpackly-*.pkg build/Unpackly-*.zip
+          --verify-tag --title "Unpackly ${GITHUB_REF_NAME#v}" --generate-notes

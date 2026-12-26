@@ -11,6 +11,7 @@ enum Prefs {
     static let trashArchive = "trashArchiveAfterExtraction"
     static let playSound = "playSoundWhenDone"
     static let quitWhenDone = "quitWhenDoneFromFinder"
+    static let skipInstallAdvice = "skipInstallAdvice"
 
     static func registerDefaults() {
         UserDefaults.standard.register(defaults: [

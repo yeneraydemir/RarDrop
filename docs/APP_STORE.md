@@ -33,11 +33,11 @@ Proje App Store'un teknik şartlarına göre hazırlandı. Geriye yalnızca Appl
    SIGN_IDENTITY="Apple Distribution: Adınız (TEAMID)" \
    INSTALLER_IDENTITY="3rd Party Mac Developer Installer: Adınız (TEAMID)" \
    PROVISIONING_PROFILE=~/Downloads/Unpackly.provisionprofile \
-   TEAM_ID=TEAMID VERSION=1.1.0 \
+   TEAM_ID=TEAMID VERSION=1.2.0 \
    ./scripts/build-app.sh --appstore
    ```
 
-   Oluşan `build/Unpackly-1.1.0.pkg` dosyasını **Transporter** uygulamasıyla yükleyin. Her yüklemede
+   Oluşan `build/Unpackly-1.2.0-appstore.pkg` dosyasını **Transporter** uygulamasıyla yükleyin. Her yüklemede
    `BUILD_NUMBER` büyümelidir (varsayılan değer tarih-saattir, yani bu kendiliğinden sağlanır).
 5. **Ekran görüntüleri:** 2880×1800, 2560×1600, 1440×900 veya 1280×800. `docs/` klasöründekiler fikir verir.
 6. **İnceleme notu (App Review):** Şunu yazmanız faydalı olur: *"İndirilenler klasörü dışındaki bir klasörde
@@ -51,11 +51,12 @@ Proje App Store'un teknik şartlarına göre hazırlandı. Geriye yalnızca Appl
 
 ## GitHub için imzalı ve notarize edilmiş indirme
 
-Developer ID sertifikanız varsa, indirenler Gatekeeper uyarısı görmez:
+*Developer ID Application* ve *Developer ID Installer* sertifikalarınız varsa, indirenler Gatekeeper uyarısı görmez:
 
 ```bash
 xcrun notarytool store-credentials unpackly --apple-id you@example.com --team-id TEAMID
-SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" NOTARY_PROFILE=unpackly \
+SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" \
+INSTALLER_IDENTITY="Developer ID Installer: Adınız (TEAMID)" NOTARY_PROFILE=unpackly \
 ./scripts/build-app.sh --notarize
 ```
 

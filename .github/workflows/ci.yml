@@ -2,7 +2,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "claude/**"]
   pull_request:
 
 jobs:
@@ -14,9 +14,15 @@ jobs:
         run: swift --version
       - name: Run tests
         run: swift test
-      - name: Build app bundle
-        run: ./scripts/build-app.sh --zip
+      - name: Build app, zip and installer
+        run: ./scripts/build-app.sh --zip --pkg
+      - name: Install the .pkg and check the result
+        run: ./scripts/check-install.sh pkg
+      - name: Install with install.sh and check the result
+        run: ./scripts/check-install.sh script
       - uses: actions/upload-artifact@v4
         with:
           name: Unpackly
-          path: build/Unpackly-*.zip
+          path: |
+            build/Unpackly-*.zip
+            build/Unpackly-*.pkg

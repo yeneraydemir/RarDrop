@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<installer-gui-script minSpecVersion="2">
+	<title>Unpackly</title>
+	<welcome file="welcome.html" mime-type="text/html"/>
+	<conclusion file="conclusion.html" mime-type="text/html"/>
+	<options customize="never" require-scripts="false" hostArchitectures="arm64,x86_64"/>
+	<domains enable_anywhere="false" enable_currentUserHome="false" enable_localSystem="true"/>
+	<volume-check>
+		<allowed-os-versions>
+			<os-version min="14.0"/>
+		</allowed-os-versions>
+	</volume-check>
+	<choices-outline>
+		<line choice="default"/>
+	</choices-outline>
+	<choice id="default" title="Unpackly">
+		<pkg-ref id="com.yeneraydemir.Unpackly.pkg"/>
+	</choice>
+	<pkg-ref id="com.yeneraydemir.Unpackly.pkg" version="__VERSION__">Unpackly-component.pkg</pkg-ref>
+	<!-- Installer offers to quit a running copy before replacing it. -->
+	<pkg-ref id="com.yeneraydemir.Unpackly.pkg">
+		<must-close>
+			<app id="com.yeneraydemir.Unpackly"/>
+		</must-close>
+	</pkg-ref>
+</installer-gui-script>

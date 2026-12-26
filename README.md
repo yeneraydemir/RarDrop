@@ -59,25 +59,31 @@ kullanır — bu yüzden her RAR sürümünü (RAR 1.5'ten RAR 7'ye, RAR5 dahil)
 
 ### Kurulum
 
-#### Seçenek 1 — Hazır uygulamayı indirin
+#### Seçenek 1 — Yükleyici (.pkg)
 
-1. [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest) sayfasından `Unpackly-x.y.z.zip` dosyasını indirin.
-2. Zip'i açın ve `Unpackly.app`'i **Uygulamalar** klasörüne sürükleyin.
-3. Sürüm notarize edilmemişse (Developer ID ile imzalanmamışsa) ilk açılışta macOS uyarı verir. Terminal'de bir kez şunu çalıştırın:
+1. [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest) sayfasından `Unpackly-x.y.z.pkg` dosyasını indirip
+   çift tıklayın.
+2. Yükleyici Unpackly'yi doğrudan **Uygulamalar** klasörüne kurar; Launchpad'de ve Spotlight'ta görünür.
+   Güncellemek için yeni sürümün `.pkg` dosyasını çalıştırmanız yeterlidir, ayarlarınız korunur.
 
-   ```bash
-   xattr -dr com.apple.quarantine /Applications/Unpackly.app
-   ```
+Sürüm notarize edilmemişse macOS yükleyiciyi ilk açılışta engeller: **Sistem Ayarları → Gizlilik ve Güvenlik →
+"Yine de Aç"** deyin. Bu uyarıyı yalnızca Apple Developer hesabıyla imzalanıp notarize edilmiş bir sürüm kaldırır.
 
-   (Ya da Sistem Ayarları → Gizlilik ve Güvenlik → "Yine de Aç".)
+#### Seçenek 2 — Tek komutla kurulum
 
-#### Seçenek 2 — Kaynaktan derleyin (önerilen)
+Terminal'e yapıştırın. Son sürümü indirir, sağlamasını doğrular ve Uygulamalar'a kurar:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/yeneraydemir/RarDrop/main/scripts/install.sh | bash
+```
+
+#### Seçenek 3 — Kaynaktan derleyin
 
 Gereken: macOS 14+ ve Xcode (veya Xcode Command Line Tools, Swift 6).
 
 ```bash
 git clone https://github.com/yeneraydemir/RarDrop.git
-cd Unpackly
+cd RarDrop
 ./scripts/build-app.sh --install
 ```
 
@@ -115,7 +121,9 @@ Sources/
 └── Unpackly/             SwiftUI uygulaması (Model + Views)
 Tests/RarKitTests/       Swift Testing ile 20 test (RAR4, RAR5, şifreli, başlık şifreli, çok parçalı, bozuk arşiv…)
 scripts/
-├── build-app.sh         evrensel .app derler, imzalar, isteğe bağlı kurar / zip'ler
+├── build-app.sh         evrensel .app derler, imzalar; kurar, zip veya .pkg yükleyici üretir
+├── install.sh           son sürümü (ya da yerel derlemeyi) Uygulamalar klasörüne kurar
+├── check-install.sh     CI: gerçekten kurup macOS'un uygulamayı tanıdığını doğrular
 └── make-icon.swift      uygulama simgesini kodla çizer (.icns)
 ```
 
@@ -134,8 +142,11 @@ Notlar:
 swift build          # derle
 swift test           # testleri çalıştır
 swift run Unpackly    # .app paketlemeden çalıştır (dosya ilişkilendirmesi olmadan)
-./scripts/build-app.sh --zip   # dağıtım için build/Unpackly-<sürüm>.zip
+./scripts/build-app.sh --zip --pkg   # dağıtım için zip ve .pkg yükleyici (build/ içinde)
 ```
+
+Yeni sürüm yayımlamak için `v1.2.0` gibi bir etiket gönderin; GitHub Actions derler, kurulumu sınar ve dosyaları
+Releases sayfasına ekler.
 
 Developer ID sertifikanız varsa: `SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" ./scripts/build-app.sh`
 
@@ -152,8 +163,9 @@ INSTALLER_IDENTITY="3rd Party Mac Developer Installer: Adınız (TEAMID)" \
 PROVISIONING_PROFILE=~/Downloads/Unpackly.provisionprofile TEAM_ID=TEAMID \
 ./scripts/build-app.sh --appstore
 
-# GitHub için Developer ID ile imzalı + notarize edilmiş zip (Gatekeeper uyarısı çıkmaz)
-SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" NOTARY_PROFILE=unpackly \
+# GitHub için Developer ID ile imzalı + notarize edilmiş zip ve pkg (Gatekeeper uyarısı çıkmaz)
+SIGN_IDENTITY="Developer ID Application: Adınız (TEAMID)" \
+INSTALLER_IDENTITY="Developer ID Installer: Adınız (TEAMID)" NOTARY_PROFILE=unpackly \
 ./scripts/build-app.sh --notarize
 ```
 
@@ -199,11 +211,14 @@ including RAR5) is handled correctly.
 
 ### Install
 
-**Download:** grab `Unpackly-x.y.z.zip` from [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest), move
-`Unpackly.app` to Applications and, if the build is not notarized, run once:
+**Installer:** download `Unpackly-x.y.z.pkg` from [Releases](https://github.com/yeneraydemir/RarDrop/releases/latest)
+and double-click it. It installs Unpackly into Applications, where Launchpad and Spotlight find it. If the build is not
+notarized, macOS blocks the first launch: choose **System Settings → Privacy & Security → Open Anyway**.
+
+**One command:** downloads the latest release, verifies its checksum and installs it into Applications:
 
 ```bash
-xattr -dr com.apple.quarantine /Applications/Unpackly.app
+curl -fsSL https://raw.githubusercontent.com/yeneraydemir/RarDrop/main/scripts/install.sh | bash
 ```
 
 The app runs in the **App Sandbox** (required by the Mac App Store): it only touches files you open and folders you
@@ -216,7 +231,7 @@ Alexander Roshal and is only used to describe the file format.*
 
 ```bash
 git clone https://github.com/yeneraydemir/RarDrop.git
-cd Unpackly
+cd RarDrop
 ./scripts/build-app.sh --install
 ```
 
@@ -224,7 +239,7 @@ cd Unpackly
 
 ```bash
 swift build && swift test
-./scripts/build-app.sh --zip
+./scripts/build-app.sh --zip --pkg
 ```
 
 ### License

@@ -92,6 +92,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
         }
         #endif
+        // Let the main window appear first; never interrupt someone who just opened an archive.
+        DispatchQueue.main.async {
+            guard !self.launchedWithFiles else { return }
+            MainActor.assumeIsolated { InstallAdvisor.adviseIfNeeded() }
+        }
     }
 
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool {
